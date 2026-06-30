@@ -1,0 +1,489 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #f4f4f4;
+  --bg-secondary: #b3b3b3;
+  --text-primary: #0b0b0b;
+  --text-muted: #3d3d3d;
+  --accent: #007a3d;
+  --accent-brand: #005021;
+  --accent-btn: #005021;
+  --accent-btn-border: #007a3d;
+  --accent-btn-on-sweep: #005021;
+  --accent-soft: rgb(0 122 61 / 0.12);
+  --project-card-dim-max: 0.38;
+  --project-card-brightness-min: 0.72;
+  --border-color: rgb(0 0 0 / 0.1);
+  --project-preview-border: color-mix(
+    in oklch,
+    var(--color-neutral-100) 7%,
+    transparent
+  );
+  --grid-dot: rgb(0 0 0 / 0.08);
+  --glow-spot-1: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.32) 0%,
+    rgb(0 80 33 / 0.1) 38%,
+    transparent 62%
+  );
+  --glow-spot-2: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.26) 0%,
+    rgb(0 80 33 / 0.08) 36%,
+    transparent 60%
+  );
+  --glow-spot-3: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.22) 0%,
+    rgb(0 80 33 / 0.07) 34%,
+    transparent 58%
+  );
+}
+
+.dark {
+  --bg-primary: #0b0b0b;
+  --bg-secondary: #2e2e2e;
+  --text-primary: #f4f4f4;
+  --text-muted: #a3a3a3;
+  --accent: #007a3d;
+  --accent-brand: #005021;
+  --accent-btn: #005021;
+  --accent-btn-border: #007a3d;
+  --accent-btn-on-sweep: #005021;
+  --accent-soft: rgb(0 122 61 / 0.2);
+  --project-card-dim-max: 0.78;
+  --project-card-brightness-min: 0.48;
+  --border-color: rgb(255 255 255 / 0.1);
+  --project-preview-border: color-mix(
+    in oklch,
+    var(--color-neutral-100) 7%,
+    transparent
+  );
+  --grid-dot: rgb(255 255 255 / 0.06);
+  --glow-spot-1: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.42) 0%,
+    rgb(0 80 33 / 0.14) 36%,
+    transparent 58%
+  );
+  --glow-spot-2: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.36) 0%,
+    rgb(0 80 33 / 0.11) 34%,
+    transparent 56%
+  );
+  --glow-spot-3: radial-gradient(
+    circle at center,
+    rgb(0 80 33 / 0.3) 0%,
+    rgb(0 80 33 / 0.09) 32%,
+    transparent 54%
+  );
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-brand: var(--accent-brand);
+  --color-border: var(--border-color);
+  --font-sans: var(--font-bricolage);
+}
+
+.text-accent-brand {
+  color: var(--accent-brand);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(0 122 61 / 0.35);
+  color: var(--text-primary);
+}
+
+.skills-stack-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: clamp(2rem, 6vw, 4rem);
+}
+
+/* Blur par rangée via scroll-driven animation.
+   Chaque row lit sa propre position dans le viewport (view() timeline) :
+   blur à l'ENTRÉE depuis le bas ET à la SORTIE par le haut. Zéro JS.
+   Pas d'overlay sur les icônes — le mask du bg (::before/::after supprimés)
+   est géré par .skills-stack-bg__inner. */
+@supports (animation-timeline: view()) {
+  .skills-stack__row {
+    animation: skills-badge-blur linear both;
+    animation-timeline: view(block);
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes skills-badge-blur {
+  0%   { filter: blur(5px); }
+  22%  { filter: blur(0); }
+  78%  { filter: blur(0); }
+  100% { filter: blur(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-stack__row {
+    animation: none;
+    filter: none;
+  }
+}
+
+#skills .skills-stack-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.skills-stack-bg__inner {
+  position: absolute;
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.5rem, 6vh, 4rem);
+  top: auto;
+  padding-right: 1rem;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 22%,
+    black 78%,
+    transparent 100%
+  );
+}
+
+.skills-stack-bg__label {
+  position: relative;
+  display: block;
+  opacity: 0.62;
+  filter: drop-shadow(0 0 48px rgb(0 80 33 / 0.2));
+}
+
+.dark .skills-stack-bg__label {
+  opacity: 0.7;
+}
+
+.skills-stack-bg__word {
+  display: block;
+  padding-left: 0.06em;
+  font-size: clamp(6.25rem, 24vw, 17rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2.5px rgb(0 80 33 / 0.52);
+  paint-order: stroke fill;
+  background: linear-gradient(
+    165deg,
+    rgb(0 80 33 / 0.2) 0%,
+    rgb(0 80 33 / 0.08) 40%,
+    rgb(0 80 33 / 0.02) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .skills-stack-bg__word {
+  -webkit-text-stroke: 2.5px rgb(0 80 33 / 0.58);
+  background: linear-gradient(
+    165deg,
+    rgb(0 80 33 / 0.28) 0%,
+    rgb(0 80 33 / 0.1) 45%,
+    rgb(0 80 33 / 0.03) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.skills-stack-bg__accent {
+  position: absolute;
+  left: 0;
+  bottom: 0.12em;
+  width: 38%;
+  min-width: 2.25rem;
+  max-width: 4.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgb(0 80 33 / 0.32),
+    rgb(0 80 33 / 0.05)
+  );
+}
+
+.skills-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@media (max-width: 639px) {
+  .skills-stack-stage {
+    padding-bottom: clamp(1.5rem, 8vw, 3rem);
+  }
+
+  .skills-stack-bg__inner {
+    left: 0;
+    right: 0;
+    bottom: clamp(0.75rem, 3vh, 1.5rem);
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .skills-stack-bg__label {
+    opacity: 0.56;
+    transform: scale(0.9);
+    transform-origin: center bottom;
+  }
+
+  .skills-stack-bg__word {
+    font-size: clamp(3.25rem, 20vw, 6rem);
+    -webkit-text-stroke-width: 1.5px;
+    padding-left: 0;
+  }
+
+  .skills-stack-bg__accent {
+    width: 1.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.skills-stack__row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.625rem;
+  transform-origin: center center;
+}
+
+@media (max-width: 639px) {
+  .skills-stack__row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding-inline: 0.25rem;
+    gap: 0;
+  }
+}
+
+.skills-stack__item {
+  backface-visibility: hidden;
+}
+
+.skills-stack__item-enter {
+  display: flex;
+  transform-origin: center center;
+}
+
+.about-puzzle-cube-scene {
+  perspective: 1400px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.about-puzzle-cube-scene--right {
+  perspective-origin: 100% 100%;
+  justify-content: flex-end;
+}
+
+.about-puzzle-cube-scene--left {
+  perspective-origin: 0% 100%;
+  justify-content: flex-start;
+}
+
+.about-puzzle-cube-scene--top-left {
+  perspective-origin: 50% 50%;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.about-puzzle-cube {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@utility animate-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.95);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: opacity, transform;
+}
+
+.animate-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.animate-scroll-reveal__media {
+  transform: translate3d(0, 28px, 0) scale(1.05);
+  transition: transform 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+.animate-scroll-reveal.is-visible .animate-scroll-reveal__media {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .animate-scroll-reveal__media {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+.projects-pin {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.projects-pin__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.projects-pin__list {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+  padding-top: 3vh;
+  padding-bottom: 8vh;
+}
+
+.projects-section .projects-pin__list {
+  padding-top: 2vh;
+}
+
+/* Pile Craftwork — indexée au centre, retrait haut / bas */
+.projects-preview-stack {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: min(50vw, 560px);
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+
+.projects-preview-stack__stage {
+  position: relative;
+  width: 100%;
+  height: min(86vh, calc(430px + 2 * 120px));
+  overflow: visible;
+}
+
+.projects-preview-stack__card {
+  --retreat-strength: 0;
+  --card-dim: calc(var(--retreat-strength) * var(--project-card-dim-max));
+  --card-brightness: calc(
+    var(--project-card-brightness-min) +
+      (1 - var(--retreat-strength)) * (1 - var(--project-card-brightness-min))
+  );
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100%;
+  transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform;
+  /* Réactive les mouse events hérités none du parent pour le hover */
+  pointer-events: auto;
+}
+
+.projects-preview-stack__frame {
+  position: relative;
+  width: 100%;
+  height: min(50vh, 430px);
+  overflow: hidden;
+  border-radius: 1.9rem;
+  border: 0.5px solid var(--project-preview-border);
+  background: var(--bg-secondary);
+}
+
+.dark .projects-preview-stack__frame {
+  background: rgb(12 12 12);
+}
+
+.projects-preview-stack__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 1);
+  opacity: var(--card-dim, 0);
+  pointer-events: none;
+}
+
+.projects-preview-stack__media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-preview-stack__card {
+    will-change: auto;
+  }
+}
